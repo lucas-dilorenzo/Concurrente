@@ -95,6 +95,7 @@ En [`REPASOS CONCU/`](REPASOS%20CONCU/) están mis escrituras de práctica de lo
 |---|---|---|
 | [1](PRACTICA/Practica%205%20-%20Ejercicio%201.md) | Puente de 5 unidades: autos, camionetas, camiones (a, b) | **Un entry por tipo** (el `when` no usa parámetros) + salir sin condición · suma afuera del `accept`, resta adentro · (b) prioridad con `EntrarCamion'count = 0` |
 | [2](PRACTICA/Practica%205%20-%20Ejercicio%202.md) | Banco con un empleado: normal, 10 min, inmediato, 10 min + otro intento (a–d) | **Sintaxis armada de a poco** · una llamada va y vuelve: sin Admin ni id · el tiempo lo maneja el **cliente** (`or delay` / `else`) · `select` anidados · los dos tipos de `select` |
+| [6](PRACTICA/Practica%205%20-%20Ejercicio%206.md) | Playa: 5 equipos de 4 juntan monedas, todos saben qué equipo ganó | **Barrera por equipo** (`task type`, `Llegar` + `Comenzar`) · jugar es código del cliente, sin rendezvous · entregar la suma una vez · **Admin junta y reparte** |
 | [7](PRACTICA/Practica%205%20-%20Ejercicio%207.md) | Promedio de 1 millón entre 10 Workers, una vez | **R9:** los **Workers llaman** (el Coordinador no los recorre: se clavaría en el lento) · `for 1..2*N` con `select` · `accept Comenzar;` pelado · cada Worker devuelve la suma |
 
 *(En progreso.)* El mapa de qué molde va en cada ejercicio está en la sección 6 del [repaso de Rendezvous y Ada](REPASOS/Teoria%207%20-%20Repaso%20(Rendezvous%20y%20Ada).md).
@@ -121,7 +122,8 @@ En [`PARCIAL 1 - MEMORIA COMPARTIDA/MODELOS/`](PARCIAL%201%20-%20MEMORIA%20COMPA
 | [**Molde Coordinador — los dos mecanismos**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Molde%20Coordinador%20-%20los%20dos%20mecanismos.md) | El mismo problema con semáforos y con monitores, y qué cambia al traducir |
 | [**Parcial 2022 — Resuelto**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Parcial%202022%20-%20Resuelto.md) | Los dos ejercicios resueltos y comentados |
 | [**Simulacro 2 — Resuelto**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Simulacro%202%20-%20Resuelto.md) | El micro (semáforos) y la guardia de traumatología (monitores) |
-| [**Parcial 2026 — Resuelto**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Parcial%202026%20-%20Resuelto.md) | El parcial real: sala de ensayo con prioridad (PtB) y viajes compartidos de a 4 (grupos con monitores), con lo que salió bien y mal |
+| [**Parcial 2026 — Resuelto**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Parcial%202026%20-%20Resuelto.md) | El parcial real: sala de ensayo con prioridad (PtB) y viajes compartidos de a 4 (grupos con monitores), con lo que salió bien y mal, y **las soluciones de la cátedra** de los dos temas comparadas con las nuestras |
+| [**Enunciados viejos — Grupos (S16 y M17)**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Enunciados%20viejos%20-%20Grupos%20(S16%20y%20M17).md) | El molde de **grupos por orden de llegada + barrera** en los dos mecanismos: canchas de paddle (monitores) y empresa con coordinador, bolsa de tareas y máximo (semáforos) |
 
 **Dato del formato:** el parcial son **dos ejercicios** —uno de semáforos y uno de monitores— y **no se escribe justificación**: código, precondiciones y comentarios cortos. En los 51 enunciados viejos relevados, **49 piden orden de llegada o prioridad**.
 
@@ -139,6 +141,7 @@ En [`PARCIAL 2 - MEMORIA DISTRIBUIDA/MODELOS/`](PARCIAL%202%20-%20MEMORIA%20DIST
 | [**Moldes — PMA**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Moldes%20-%20PMA.md) | Sintaxis mínima y los 4 modelos con su enunciado: M1 canal compartido · M2 terminación con `false` · M3 `empty()` y tareas administrativas · M4 prioridad con canal por nivel + `señal` |
 | [**Moldes — PMS**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Moldes%20-%20PMS.md) | S1 Admin con cola y varios servidores · S2 recurso único con `libre` · S3 por id con `for i` · S4 prioridad con cola por nivel · terminación con `-1` |
 | [**Simulacro 1 — Resuelto**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Simulacro%201%20-%20Resuelto.md) | Impresoras en PMA y PMS, y el Banco Central en Ada, con los errores |
+| [**Parcial 2026 — Resuelto**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Parcial%202026%20-%20Resuelto.md) | El parcial real del 12-nov: votación con Admin (PMS) y castillo inflable con peso y prioridad (Ada), la reescritura corregida y **las soluciones de la cátedra** de los dos temas comparadas con las nuestras |
 
 **Dato del formato:** desde 2024 son **tres ejercicios**, uno de PMA, uno de PMS y uno de Ada.
 

@@ -130,3 +130,122 @@ Lo planteé como **coordinador**. Sabía que no cerraba, pero no recordé el mol
 4. no tiene deadlock ni señales perdidas.
 
 **Lección para el recuperatorio:** la falla fue de reconocimiento, no de contenido. Era el molde de las 10 canchas de paddle del gimnasio. Lo que hay que entrenar es la distinción **coordinador o barrera**.
+
+---
+
+# Soluciones de la cátedra
+
+> Fuente: `Parciales y soluciones anteriores/PConcu-2026---Soluciones-parcial-MC1.pdf` ("Posibles soluciones…", 5-10-26). La cátedra aclara que **no son las únicas correctas**. Abajo, cada una comparada con la nuestra.
+
+## Tema 2 · Ej. 1 — Bandas con SEMÁFOROS
+
+**Alternativa 1: es la misma que la nuestra**, línea por línea: `libre`, `pushOrdenado(cola, (id, antiguedad))`, `V(mutex)` antes de `P(espera[id])` y, al salir, `libre = true` sólo si la cola está vacía. ✅ Lo que hiciste en el parcial coincide.
+
+**Alternativa 2: el mutex se pasa con el testigo.** Es Passing the Baton "puro":
+
+```
+P(mutex);
+if (not libre) {
+  pushOrdenado(cola, (id, antiguedad));
+  V(mutex);
+  P(espera[id]);           // al despertar, YA TENGO el mutex (me lo pasó quien salió)
+}
+libre = false;
+V(mutex);
+Ensayar();
+P(mutex);
+libre = true;
+if (empty(cola)) V(mutex);
+else { pop(cola, aux); V(espera[aux]); }   // NO suelta el mutex: se lo pasa al que despierta
+```
+
+- La que sale **no hace `V(mutex)`** si despierta a alguien: el que despierta sigue con el mutex tomado, pone `libre = false` y lo suelta él.
+- Por eso no se cuela nadie aunque `libre` quede un instante en `true`: nadie más puede entrar al mutex en ese momento.
+- **Conviene la alternativa 1:** es más fácil de escribir sin errores. La 2 sirve para reconocerla si aparece.
+
+## Tema 2 · Ej. 2 — Viajes compartidos con MONITORES
+
+La cátedra usa **dos monitores**: uno arma los grupos y otro, uno por grupo, hace el viaje.
+
+```
+Monitor ArmadoDeGrupo {
+  int cant = 0, grupoActual = 0;
+  cond pasajeros[P/4];                       // una cond por grupo
+
+  procedure anotarse(var int miGrupo) {
+    miGrupo = grupoActual;
+    cant++;
+    if (cant < 4) wait(pasajeros[miGrupo]);
+    else { cant = 0; grupoActual++; signal_all(pasajeros[miGrupo]); }
+  }
+}
+
+Monitor Viaje[0..P/4-1] {
+  int cant = 0; cond pasajeros;
+
+  procedure viajar() {
+    cant++;
+    if (cant < 4) wait(pasajeros);
+    else { delay(30 min); signal_all(pasajeros); }   // ⚠️ el delay ADENTRO
+  }
+}
+
+Process Pasajero[i: 1..P] {
+  int miGrupo;
+  ArmadoDeGrupo.anotarse(miGrupo);
+  // subir al auto
+  Viaje[miGrupo].viajar();
+  // bajar del auto
+}
+```
+
+**Qué cambia respecto de la nuestra:**
+
+| | Nuestra | Cátedra |
+|---|---|---|
+| Armado del grupo | Un monitor, `cond` sola | Un monitor, **`cond` por grupo** + número de grupo como `var` |
+| El viaje | `delay` del pasajero, **afuera** | Un monitor **por grupo**, con el `delay` **adentro** |
+| Bajar juntos | No se modela (los 30 min son iguales para todos) | Segunda barrera: los 4 se bajan cuando el 4º termina el viaje |
+
+**¿No era que el `delay` va afuera?** La regla existe para **no bloquear a otros** que necesitan el monitor. Acá `Viaje[g]` es **exclusivo de un grupo**: los otros 3 ya están en el `wait` y ningún otro grupo usa ese monitor, así que el `delay` adentro no frena a nadie. **En un monitor compartido, sigue yendo afuera.**
+
+**¿La nuestra está bien?** Sí: es más simple y cumple el enunciado. La de la cátedra modela además que los 4 bajan **juntos**. Si en el recuperatorio pide "bajan todos juntos" o el viaje dura un tiempo **variable**, hace falta esa segunda barrera.
+
+## Tema 1 (el otro tema) — para practicar
+
+**Ej. 1 — Workers con SEMÁFOROS:** 10000 paquetes en una cola compartida, W workers analizan de a uno con `Clasificar(p)` (protocolo 0..15). Al final, uno informa la cantidad por protocolo y qué worker procesó más.
+
+Es **bolsa de tareas + contadores + barrera final**, como el S16:
+- `P(sem_cola)` → `while (not empty(paquetes))` → `pop` → `V(sem_cola)` → **`Clasificar` afuera** → `P(sem_cola)` al final de cada vuelta.
+- **Un mutex por protocolo** (`sem_cont[16]`) para `contprot[protocolo]++`: dos workers con protocolos distintos no se esperan.
+- `contworker[i]++` **sin mutex**: cada worker escribe su posición.
+- **Barrera final:** contador con mutex; los primeros W−1 hacen `V(s_bar); P(s_dormir)`; **el último informa** y después despierta a los W−1. La cátedra aclara que dormirlos no es obligatorio: alcanza con que el último informe.
+
+**Ej. 2 — Bandas con MONITORES:** la misma sala del Ej. 1 del Tema 2, con monitores. Es **Passing the Condition con prioridad**:
+
+```
+Monitor Sala {
+  int usando = 0, esperando = 0;
+  cond colas[N];
+  Queue espera;                              // ordenada por antigüedad
+
+  procedure pedir(int id, int antiguedad) {
+    if (usando > 0) { esperando++; pushOrdenado(espera, (antiguedad, id)); wait(colas[id]); }
+    else usando++;
+  }
+  procedure liberar() {
+    if (esperando > 0) { id = popMax(espera); esperando--; signal(colas[id]); }
+    else usando--;                           // usando NO baja si se la paso a otro
+  }
+}
+
+Process Banda[i: 1..N] {
+  Sala.pedir(i, obtenerAntiguedad(i));
+  Ensayar();                                 // afuera del monitor
+  Sala.liberar();
+}
+```
+
+- **`cond` arreglo** porque el que libera **elige** a quién despertar (el más antiguo).
+- **`if` y no `while`**: es Passing the Condition. El que despierta ya tiene la sala, porque `usando` nunca bajó.
+- Es **la traducción exacta** de la versión con semáforos: `libre` ↔ `usando`, `espera[id]` ↔ `colas[id]`, `V` ↔ `signal`.

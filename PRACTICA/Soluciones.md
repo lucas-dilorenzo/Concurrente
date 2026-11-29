@@ -1814,6 +1814,78 @@ end Cliente;
 
 *Sanidad:* tiempo con decimal (`600.0`) · después de `or delay`/`else` siempre una sentencia (`null;`) · dos `select`, dos `end select`.
 
+## P5 — 6
+*Playa: 5 equipos de 4 (cada persona ya sabe su equipo). Esperan a su equipo completo, cada uno junta 15 monedas con `Moneda()`, se suma el total del equipo. Al final todos conocen el equipo que más juntó.*
+
+**Barrera de 4 por equipo** (`Llegar` ×4 + `Comenzar` ×4) · jugar es código de la persona, **sin rendezvous** · cada persona entrega **su suma** una vez · **Admin: juntar 5 totales y repartir** a las 20.
+
+```ada
+Procedure Playa is
+   task Admin is
+      entry Total(e: in integer; monto: in integer);
+      entry Ganador(g: out integer);
+   end Admin;
+
+   task type Equipo is
+      entry Identificacion(id: in integer);
+      entry Llegar;
+      entry Comenzar;
+      entry Entregar(monto: in integer);
+   end Equipo;
+   equipos: array (1..5) of Equipo;
+
+   task type Persona;
+   personas: array (1..20) of Persona;
+
+   task body Admin is
+      max: integer := -1;
+      eMax, eq, m: integer;
+   begin
+      for i in 1..5 loop
+         accept Total(e: in integer; monto: in integer) do
+            eq := e; m := monto;
+         end Total;
+         if m > max then max := m; eMax := eq; end if;
+      end loop;
+      for i in 1..20 loop
+         accept Ganador(g: out integer) do g := eMax; end Ganador;
+      end loop;
+   end Admin;
+
+   task body Equipo is
+      miId: integer;
+      total: integer := 0;
+   begin
+      accept Identificacion(id: in integer) do miId := id; end Identificacion;
+      for i in 1..4 loop accept Llegar; end loop;
+      for i in 1..4 loop accept Comenzar; end loop;
+      for i in 1..4 loop
+         accept Entregar(monto: in integer) do total := total + monto; end Entregar;
+      end loop;
+      Admin.Total(miId, total);
+   end Equipo;
+
+   task body Persona is
+      e: integer := ...;          -- su equipo, ya lo conoce
+      suma: integer := 0;
+      ganador: integer;
+   begin
+      equipos(e).Llegar;
+      equipos(e).Comenzar;
+      for i in 1..15 loop suma := suma + Moneda(); end loop;
+      equipos(e).Entregar(suma);
+      Admin.Ganador(ganador);
+   end Persona;
+
+begin
+   for i in 1..5 loop
+      equipos(i).Identificacion(i);
+   end loop;
+end Playa;
+```
+
+*Sanidad:* 5 × 4 `Entregar` = 20 personas · 20 `accept Ganador` = 20 personas · sólo los Equipos necesitan id (el Admin dice **cuál** ganó).
+
 ## P5 — 7
 *Promedio de un vector de 1 millón repartido entre 10 Workers (100 mil cada uno). El Coordinador decide cuándo arrancar y se queda con el resultado. Una sola vez.*
 
