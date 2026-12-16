@@ -14,7 +14,8 @@ Apuntes propios de la cursada: resoluciones comentadas de las prácticas y repas
 | **Decidir qué mecanismo usar** leyendo un enunciado nuevo | [`REPASOS/Pistas de enunciados.md`](REPASOS/Pistas%20de%20enunciados.md) |
 | **Entender un ejercicio en profundidad** | El `.md` individual en [`PRACTICA/`](PRACTICA/) |
 | **Repasar teoría** | [`REPASOS/`](REPASOS/) |
-| **Ver qué toca estudiar cada semana** hasta noviembre | [`Plan de estudio - Octubre-Noviembre.md`](Plan%20de%20estudio%20-%20Octubre-Noviembre.md) |
+| **Ver el plan para 2027**, semana por semana y por tema | [`Plan 2027.md`](Plan%202027.md) |
+| Consultar los planes de 2026 (cerrados) | [`Octubre-Noviembre`](Plan%20de%20estudio%20-%20Octubre-Noviembre.md) · [`Fecha 2`](Plan%20recuperatorio%20-%20Fecha%202.md) |
 
 > **El material de la cátedra no está en el repo** (enunciados, filminas, parciales viejos en PDF): el repo es público. Los `.md` citan los enunciados en el texto.
 
