@@ -109,7 +109,9 @@ En [`REPASOS CONCU/`](REPASOS%20CONCU/) están mis escrituras de práctica de lo
 | 5 oct | Parcial de **Memoria Compartida** (semáforos y monitores) — ya rendido |
 | **12 nov** | Parcial de **Memoria Distribuida** (PMA, PMS y Ada). Era el 9; se pasó |
 | **30 nov** | **Fecha 2**, primer recuperatorio. Para promocionar el final, la cursada tiene que estar aprobada a más tardar acá |
-| 14 dic | Fecha 3 y examen de promoción |
+| 14 dic | Fecha 3 y examen de promoción — no rendida; la materia se retoma en 2027 |
+
+**[Recuperatorio 2026 — Resuelto](Recuperatorio%202026%20-%20Resuelto.md):** los cuatro ejercicios del 30 de noviembre (semáforos, monitores, PMS y Ada) con la solución de la cátedra explicada. **Es el mejor punto para retomar:** son los moldes base de cada mecanismo.
 
 ### Memoria Compartida
 
@@ -117,6 +119,7 @@ En [`PARCIAL 1 - MEMORIA COMPARTIDA/MODELOS/`](PARCIAL%201%20-%20MEMORIA%20COMPA
 
 | Archivo | Qué tiene |
 |---|---|
+| [**Ayuda memoria — Semáforos**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Ayuda%20memoria%20-%20Semaforos.md) | **Una hoja:** lo básico, la diferencia con monitores y 4 moldes (barrera, grupos, coordinador, Passing the Baton) |
 | [**Moldes — Semáforos**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Moldes%20-%20Semaforos.md) | 11 moldes **ordenados por frecuencia** en los parciales viejos, las 4 reglas transversales y un checklist de entrega |
 | [**Moldes — Monitores**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Moldes%20-%20Monitores.md) | 7 moldes y las 10 reglas que gobiernan todo: los tres tipos de `wait`, la señal perdida, `cond` arreglo vs. sola |
 | [**Molde Coordinador — los dos mecanismos**](PARCIAL%201%20-%20MEMORIA%20COMPARTIDA/MODELOS/Molde%20Coordinador%20-%20los%20dos%20mecanismos.md) | El mismo problema con semáforos y con monitores, y qué cambia al traducir |
@@ -134,6 +137,8 @@ En [`PARCIAL 2 - MEMORIA DISTRIBUIDA/MODELOS/`](PARCIAL%202%20-%20MEMORIA%20DIST
 | Archivo | Qué tiene |
 |---|---|
 | [**Ayuda memoria — Parcial MD**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Ayuda%20memoria%20-%20Parcial%20MD.md) | **Una hoja con el código de los tres mecanismos:** el esqueleto de PMA, PMS y Ada, qué agregar según el enunciado y las reglas de sintaxis |
+| [**Ayuda memoria — Ada**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Ayuda%20memoria%20-%20Ada.md) | **Una hoja:** estructura, rendezvous, los dos `select`, moldes y la sintaxis que más se mezcla |
+| [**Dudas — Admin y Coordinador**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Dudas%20-%20Admin%20y%20Coordinador%20en%20PMA%20y%20PMS.md) | ¿Quién es la fila en cada mecanismo? · cuándo PMA necesita Coordinador · `do` vs. `if` · para qué cuenta el Admin |
 | [**Moldes — Ada**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Moldes%20-%20Ada.md) | Los **tres modelos con nombre**: **Prioridad** (hospital), **Workers** (WordCount y sus 3 variantes) y **Timeout** (Banco Central), cada uno con su esqueleto y frase gatillo |
 | [**Gimnasio de reconocimiento — Ada**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Gimnasio%20de%20reconocimiento%20-%20Ada.md) | **Cómo saber si es Prioridad, Workers o Timeout:** tres preguntas fijas en orden, 7 enunciados cortos (dos rondas, la segunda con modelos mezclados) y la secuencia para el parcial |
 | [**Gimnasio de reconocimiento — PMA y PMS**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Gimnasio%20de%20reconocimiento%20-%20PMA%20y%20PMS.md) | **Enunciados espejo:** el traductor de un problema a PMA, PMS y Ada · cuándo hace falta Admin · orden de llegada vs. por id · dos rondas de reconocimiento |
@@ -143,7 +148,7 @@ En [`PARCIAL 2 - MEMORIA DISTRIBUIDA/MODELOS/`](PARCIAL%202%20-%20MEMORIA%20DIST
 | [**Simulacro 1 — Resuelto**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Simulacro%201%20-%20Resuelto.md) | Impresoras en PMA y PMS, y el Banco Central en Ada, con los errores |
 | [**Parcial 2026 — Resuelto**](PARCIAL%202%20-%20MEMORIA%20DISTRIBUIDA/MODELOS/Parcial%202026%20-%20Resuelto.md) | El parcial real del 12-nov: votación con Admin (PMS) y castillo inflable con peso y prioridad (Ada), la reescritura corregida y **las soluciones de la cátedra** de los dos temas comparadas con las nuestras |
 
-**Dato del formato:** desde 2024 son **tres ejercicios**, uno de PMA, uno de PMS y uno de Ada.
+**Dato del formato:** según la fecha son **dos o tres ejercicios**. **En 2026 fueron dos:** uno de pasaje de mensajes (PMA o PMS) y uno de Ada.
 
 ---
 

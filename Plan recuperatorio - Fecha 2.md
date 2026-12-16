@@ -1,5 +1,7 @@
 # Plan del recuperatorio — Fecha 2 (lunes 30 de noviembre)
 
+> **Cerrado.** La Fecha 2 ya pasó y la materia se retoma en 2027. Los ejercicios que tomaron están en [Recuperatorio 2026 - Resuelto](Recuperatorio%202026%20-%20Resuelto.md).
+
 > Armado el 19 de noviembre. Supone que se recuperan **los dos temas**: Memoria Compartida (semáforos y monitores) y Memoria Distribuida (PMA/PMS y Ada).
 > **Si al final hay que recuperar uno solo, los días del otro tema pasan al que queda.**
 
